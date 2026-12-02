@@ -1,16 +1,10 @@
-start,end,weight (no traffic),weight (traffic)
-jacaranda,bayramian,2,3
-jacaranda,sequoia,2,2
-jerome,sierra,1,1
-jacaranda,sierra,3,4
-jacaranda,magnolia,2,3
-bayramian,library,1,3
-bayramian,jerome,2,2
-bayramian,sierra,2,2
-bayramian,magnolia,3,3
-sequoia,library,1,1
-sequoia,sierra,3,4
-sequoia,magnolia,1,2
-magnolia,jerome,3,3
-magnolia,sierra,3,3
-magnolia,library,1,2
+start,end,weight no traffic,weight traffic
+A,B,4,5
+A,C,2,3
+B,C,3,3
+C,B,1,3
+B,D,2,4
+C,E,5,6
+E,D,1,2
+B,E,3,3
+C,D,4,4

@@ -3,7 +3,21 @@ from utilities import ingest_data
 from graph import Graph
 
 def test_data_ingestion():
-    v, e = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
-    g = Graph(v, e)
-    assert len(g.vertices) == 7
-    assert len(g.edges) == 15
+    v = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
+    g = Graph(v)
+    assert len(g.vertices.keys()) == 5
+    assert len(g.vertices['A']) == 2
+    for edge in g.vertices['A']:
+        assert edge.start == 'A'
+        
+        
+def test_dijkstra():
+    v = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
+    g = Graph(v)
+    
+    paths = g.dijkstra('A')
+    assert paths['B'] == 3
+    assert paths['C'] == 2
+    assert paths['D'] == 5
+    assert paths['E'] == 6
+    

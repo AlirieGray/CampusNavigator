@@ -19,7 +19,7 @@ def test_dijkstra():
     v, _, _ = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
     g = Graph(v, _, _)
     
-    paths = g.dijkstra('A')
+    paths = g.dijkstra('A', 'E')
     assert paths['B'] == 3
     assert paths['C'] == 2
     assert paths['D'] == 5

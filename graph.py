@@ -56,22 +56,21 @@ class Graph:
             print(row)
             
         print()
-            
     
-    def get_shortest_path(self, start_v, end_v, algorithm):
-        pass
-    
-    def dijkstra(self, start_v, undirected=True, traffic=False):
+    def dijkstra(self, start_v, end_v, undirected=True, traffic=False):
         vertices = {}
         if undirected:
             vertices = self.undirected_vertices_dict.copy()
         else:
             vertices = self.vertices.copy()
         
-        # initialize all distances to infinity, start node to 0
+        n = len(vertices.keys())
+        # initialize empty predecessors dict and initialize all distances to infinity, start vertex to 0
         distances = {}
+        predecessors = {}
         for v in self.vertices:
             distances[v] = float('inf')
+            predecessors[v] = None
         distances[start_v] = 0
         
         priority_q = [(0, start_v)]
@@ -87,9 +86,18 @@ class Graph:
 
                 if distances[v] > distances[u] + weight:
                     distances[v] = distances[u] + weight
+                    predecessors[v] = u
+                    print(predecessors)
                     heapq.heappush(priority_q, (weight, v))
-                    
-        return distances
+
+        path = []
+        curr = end_v
+        while curr is not None:
+            path.append(curr)
+            curr = predecessors[curr]
+        path.reverse()
+        
+        return distances, path
     
     def floyd_warshall(self, start_v, undirected=True):
         vertices = {}

@@ -110,7 +110,7 @@ class Graph:
         keys_array = self.vertices.keys()
         n = len(self.vertices.keys())
         graph_matrix = [[0 for _ in range(n)] for _ in range(n)]
-        # print(graph_matrix)
+
         for i, v in enumerate(keys_array):
             edges = vertices[v]
             for e in edges:
@@ -122,6 +122,4 @@ class Graph:
         # For every pair (i, j) of the source and destination vertices respectively, there are two possible cases.
             # k is not an intermediate vertex in the shortest path from i to j. We keep the value of dist[i][j] as it is.
             # k is an intermediate vertex in the shortest path from i to j. We update the value of dist[i][j] as dist[i][k] + dist[k][j], if dist[i][j] > dist[i][k] + dist[k][j]
-        pass
                 
-        

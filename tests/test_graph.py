@@ -19,11 +19,15 @@ def test_dijkstra():
     v, _, _ = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
     g = Graph(v, _, _)
     
-    paths = g.dijkstra('A', 'E')
-    assert paths['B'] == 3
-    assert paths['C'] == 2
-    assert paths['D'] == 5
-    assert paths['E'] == 6
+    distances, path = g.dijkstra('A', 'E')
+    assert distances['B'] == 3
+    assert distances['C'] == 2
+    assert distances['D'] == 5
+    assert distances['E'] == 6
+    assert path[0] == 'A'
+    assert path[1] == 'C'
+    assert path[2] == 'B'
+    assert path[3] == 'E'
     
 def test_dijkstra_benchmark(benchmark):
     v, _, _ = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')

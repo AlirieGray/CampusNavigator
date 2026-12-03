@@ -16,8 +16,8 @@ def test_data_ingestion():
     assert len(g.adjacency_matrix_no_traffic[0]) == 5
         
 def test_dijkstra():
-    v = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
-    g = Graph(v)
+    v, _, _ = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
+    g = Graph(v, _, _)
     
     paths = g.dijkstra('A')
     assert paths['B'] == 3
@@ -26,7 +26,7 @@ def test_dijkstra():
     assert paths['E'] == 6
     
 def test_dijkstra_benchmark(benchmark):
-    v = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
-    g = Graph(v)
+    v, _, _ = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
+    g = Graph(v, _, _)
 
-    paths = benchmark(g.dijkstra, 'A')
+    benchmark(g.dijkstra, 'A')

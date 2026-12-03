@@ -21,3 +21,8 @@ def test_dijkstra():
     assert paths['D'] == 5
     assert paths['E'] == 6
     
+def test_dijkstra_benchmark(benchmark):
+    v = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
+    g = Graph(v)
+
+    paths = benchmark(g.dijkstra, 'A')

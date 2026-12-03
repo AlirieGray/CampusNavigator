@@ -12,6 +12,7 @@ class Graph:
         self.vertices = vertices_dict # dictionary of vertex key to array of outgoing weighted edges
         self.undirected_edges = self.get_undirected_edges()
         
+    # we are assuming that all directed edges A->B have a corresponding edge B->A with the same weight
     def get_undirected_edges(self):
         undirected_edges = {}
         
@@ -48,11 +49,8 @@ class Graph:
         
         priority_q = [(0, start_v)]
         while priority_q:
-            # extract the min distance vertex from pq. let this vertex be u
             distance, u = heapq.heappop(priority_q)
 
-            # loop through the adjacent vertices of u
-            # and do the following for every vertex v
             for edge in vertices[u]:
                 v = edge.end
                 
@@ -65,9 +63,5 @@ class Graph:
                     heapq.heappush(priority_q, (weight, v))
                     
         return distances
-    
-    def relax_edges(self, vertex):
-        pass
-        
                 
         

@@ -3,13 +3,17 @@ from utilities import ingest_data
 from graph import Graph
 
 def test_data_ingestion():
-    v = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
-    g = Graph(v)
+    v, traffic_matrix, no_traffic_matrix = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
+    g = Graph(v, traffic_matrix, no_traffic_matrix)
     assert len(g.vertices.keys()) == 5
     assert len(g.vertices['A']) == 2
     for edge in g.vertices['A']:
         assert edge.start == 'A'
         
+    assert len(g.adjacency_matrix_traffic) == 5
+    assert len(g.adjacency_matrix_traffic[0]) == 5
+    assert len(g.adjacency_matrix_no_traffic) == 5
+    assert len(g.adjacency_matrix_no_traffic[0]) == 5
         
 def test_dijkstra():
     v = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')

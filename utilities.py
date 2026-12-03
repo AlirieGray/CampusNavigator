@@ -2,11 +2,17 @@
 
 def ingest_data(vertices_path, edges_path):
     vertices = {}
+    vertices_indices = {}
 
     f = open(vertices_path, mode="r", encoding="utf-8")
-    for line in f:
-        row_data = line.split(',')
-        vertices[row_data[0].rstrip('\n')] = []
+    for i, line in enumerate(f):
+        row_data = line.split(',')[0].rstrip('\n')
+        vertices[row_data] = []
+        vertices_indices[row_data] = i
+
+    n = len(vertices.keys())
+    graph_matrix_traffic = [[0 for _ in range(n)] for _ in range(n)]
+    graph_matrix_no_traffic = [[0 for _ in range(n)] for _ in range(n)]
 
     f = open(edges_path, mode="r", encoding="utf-8")
     next(f)
@@ -19,5 +25,11 @@ def ingest_data(vertices_path, edges_path):
 
         e = graph.Edge(start, end, int(row_data[2]), int(row_data[3]))
         vertices[start].append(e)
+        
+        start_vertex_index = vertices_indices[start]
+        end_vertex_index = vertices_indices[end]
+        
+        graph_matrix_traffic[start_vertex_index][end_vertex_index] = e.weight_traffic
+        graph_matrix_no_traffic[start_vertex_index][end_vertex_index] = e.weight_no_traffic
 
-    return vertices
+    return vertices, graph_matrix_traffic, graph_matrix_no_traffic

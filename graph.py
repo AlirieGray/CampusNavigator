@@ -43,18 +43,22 @@ class Graph:
                 return True
         return False
     
-    def print_adjacency_matrix(self, traffic=False, undirected=False):
-        matrix_to_print = self.get_undirected_adjacency_matrix(False)
+    def get_adjacency_matrix(self, undirected=False, traffic=False):
+        matrix = self.get_undirected_adjacency_matrix(False)
         if traffic and undirected:
-            matrix_to_print = self.get_undirected_adjacency_matrix(True)
+            matrix = self.get_undirected_adjacency_matrix(True)
         elif traffic and not undirected:
-            matrix_to_print = self.adjacency_matrix_traffic
+            matrix = self.adjacency_matrix_traffic
         elif not traffic and not undirected:
-          matrix_to_print = self.adjacency_matrix_no_traffic
+            matrix = self.adjacency_matrix_no_traffic
         
-        for row in matrix_to_print:
-            print(row)
-            
+        return matrix
+    
+    def print_adjacency_matrix(self, undirected=False, traffic=False):
+        matrix = self.get_adjacency_matrix(undirected, traffic)
+        
+        for row in matrix:
+            print(row) 
         print()
     
     def dijkstra(self, start_v, end_v, undirected=True, traffic=False):
@@ -99,27 +103,16 @@ class Graph:
         
         return distances, path
     
-    def floyd_warshall(self, start_v, undirected=True):
-        vertices = {}
-        if undirected:
-            vertices = self.undirected_vertices_dict.copy()
-        else:
-            vertices = self.vertices.copy()
+    def floyd_warshall(self, start_v, undirected=True, traffic=False):
+        graph_matrix = self.get_adjacency_matrix(undirected, traffic)
+        n = len(graph_matrix)
         
-        # Initialize the solution matrix the same as the input graph matrix as a first step.
-        keys_array = self.vertices.keys()
-        n = len(self.vertices.keys())
-        graph_matrix = [[0 for _ in range(n)] for _ in range(n)]
-
-        for i, v in enumerate(keys_array):
-            edges = vertices[v]
-            for e in edges:
-                print(str(i) + e.start + e.end + " " + str(e.weight_no_traffic))
-            
-        # Then update the solution matrix by considering all vertices as an intermediate vertex.
-        # The idea is to pick all vertices one by one and update all shortest paths which include the picked vertex as an intermediate vertex in the shortest path.
-        # When we pick vertex number k as an intermediate vertex, we already have considered vertices {0, 1, 2, .. k-1} as intermediate vertices.
-        # For every pair (i, j) of the source and destination vertices respectively, there are two possible cases.
-            # k is not an intermediate vertex in the shortest path from i to j. We keep the value of dist[i][j] as it is.
-            # k is an intermediate vertex in the shortest path from i to j. We update the value of dist[i][j] as dist[i][k] + dist[k][j], if dist[i][j] > dist[i][k] + dist[k][j]
+        for k in range(n):
+            for i in range(n):
+                for j in range(n):
+                    if graph_matrix[i][k] + graph_matrix[k][j] < graph_matrix[i][j]:
+                        graph_matrix[i][j] = graph_matrix[i][k] + graph_matrix[k][j]
+                        graph_matrix[i][j] = graph_matrix[i][k]
+                        
+        return graph_matrix
                 

@@ -8,11 +8,12 @@ class Edge:
         self.weight_traffic = weight_traffic
 
 class Graph:
-    def __init__(self, vertices_dict, adjacency_matrix_traffic, adjacency_matrix_no_traffic):
+    def __init__(self, vertices_dict, adjacency_matrix_traffic, adjacency_matrix_no_traffic, vertex_indices):
         self.vertices = vertices_dict # dictionary of vertex key to array of outgoing weighted edges
         self.undirected_vertices_dict = self.get_undirected_vertices_dict()
         self.adjacency_matrix_traffic = adjacency_matrix_traffic
         self.adjacency_matrix_no_traffic = adjacency_matrix_no_traffic
+        self.vertex_indices = vertex_indices
         
     # we are assuming that all directed edges A->B have a corresponding edge B->A with the same weight
     def get_undirected_vertices_dict(self):
@@ -43,7 +44,7 @@ class Graph:
                 return True
         return False
     
-    def get_adjacency_matrix(self, undirected=False, traffic=False):
+    def get_adjacency_matrix(self, undirected=True, traffic=False):
         matrix = self.get_undirected_adjacency_matrix(False)
         if traffic and undirected:
             matrix = self.get_undirected_adjacency_matrix(True)
@@ -54,9 +55,7 @@ class Graph:
         
         return matrix
     
-    def print_adjacency_matrix(self, undirected=False, traffic=False):
-        matrix = self.get_adjacency_matrix(undirected, traffic)
-        
+    def print_adjacency_matrix(self, matrix):
         for row in matrix:
             print(row) 
         print()
@@ -91,7 +90,6 @@ class Graph:
                 if distances[v] > distances[u] + weight:
                     distances[v] = distances[u] + weight
                     predecessors[v] = u
-                    print(predecessors)
                     heapq.heappush(priority_q, (weight, v))
 
         path = []
@@ -103,16 +101,33 @@ class Graph:
         
         return distances, path
     
-    def floyd_warshall(self, start_v, undirected=True, traffic=False):
+    def floyd_warshall(self, start_v, end_v, undirected=True, traffic=False):
         graph_matrix = self.get_adjacency_matrix(undirected, traffic)
         n = len(graph_matrix)
+        predecessors = [[None] * n for _ in range(n)]
+
+        for i in range(n):
+            for j in range(n):
+                if graph_matrix[i][j] != float('inf'):
+                    predecessors[i][j] = j
         
         for k in range(n):
             for i in range(n):
                 for j in range(n):
                     if graph_matrix[i][k] + graph_matrix[k][j] < graph_matrix[i][j]:
                         graph_matrix[i][j] = graph_matrix[i][k] + graph_matrix[k][j]
-                        graph_matrix[i][j] = graph_matrix[i][k]
+                        predecessors[i][j] = predecessors[i][k]
+
+            # walk the path from source vertex to target
+            path = []
+            u = self.vertex_indices[start_v]
+            v = self.vertex_indices[end_v]
+
+            if predecessors[u][v] is not None:
+                path = [u]
+                while u != v:
+                    u = predecessors[u][v]
+                    path.append(u)
                         
-        return graph_matrix
+        return graph_matrix, path
                 

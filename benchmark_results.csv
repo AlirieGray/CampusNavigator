@@ -1,0 +1,17 @@
+start,end,traffic,algorithm,expected,actual,median_ms,status
+jacaranda,library,False,dijkstra,6,6,0.07455,pass
+jacaranda,library,False,floyd_warshall,6,6,5.9138,pass
+jacaranda,library,True,dijkstra,9,9,0.0677,pass
+jacaranda,library,True,floyd_warshall,9,9,5.3512,pass
+police_services,student_union,False,dijkstra,12,12,0.05895,pass
+police_services,student_union,False,floyd_warshall,12,12,5.93525,pass
+police_services,student_union,True,dijkstra,17,17,0.07625,pass
+police_services,student_union,True,floyd_warshall,17,17,6.6434,pass
+childrens_center,soraya,False,dijkstra,25,25,0.0812,pass
+childrens_center,soraya,False,floyd_warshall,25,25,5.6744,pass
+childrens_center,soraya,True,dijkstra,39,39,0.0707,pass
+childrens_center,soraya,True,floyd_warshall,39,39,5.6211,pass
+nordhoff,student_recreation_center,False,dijkstra,15,15,0.066,pass
+nordhoff,student_recreation_center,False,floyd_warshall,15,15,5.60335,pass
+nordhoff,student_recreation_center,True,dijkstra,21,21,0.0724,pass
+nordhoff,student_recreation_center,True,floyd_warshall,21,21,6.0438,pass

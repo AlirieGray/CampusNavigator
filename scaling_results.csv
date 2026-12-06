@@ -1,0 +1,17 @@
+vertices,edges,density,algorithm,runs,median_ms,status
+10,20,sparse,dijkstra,10,0.0168,pass
+10,20,sparse,dijkstra_array,0,,missing
+10,22,dense,dijkstra,10,0.018,pass
+10,22,dense,dijkstra_array,0,,missing
+40,80,sparse,dijkstra,10,0.0782,pass
+40,80,sparse,dijkstra_array,0,,missing
+40,390,dense,dijkstra,10,0.25585,pass
+40,390,dense,dijkstra_array,0,,missing
+100,200,sparse,dijkstra,10,0.32905,pass
+100,200,sparse,dijkstra_array,0,,missing
+100,2475,dense,dijkstra,10,3.5428,pass
+100,2475,dense,dijkstra_array,0,,missing
+250,500,sparse,dijkstra,10,0.9628,pass
+250,500,sparse,dijkstra_array,0,,missing
+250,15562,dense,dijkstra,10,29.61365,pass
+250,15562,dense,dijkstra_array,0,,missing

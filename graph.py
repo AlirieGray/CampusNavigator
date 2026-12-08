@@ -100,6 +100,55 @@ class Graph:
         path.reverse()
         
         return distances, path
+
+    def dijkstra_array(self, start_v, end_v, undirected=True, traffic=False):
+        vertices = {}
+        if undirected:
+            vertices = self.undirected_vertices_dict.copy()
+        else:
+            vertices = self.vertices.copy()
+        
+        # initialize empty predecessors dict and initialize all distances to infinity, start vertex to 0
+        distances = {}
+        predecessors = {}
+        for v in self.vertices:
+            distances[v] = float('inf')
+            predecessors[v] = None
+        distances[start_v] = 0
+        
+        # array of vertices that have not been visited yet (replaces the heap)
+        unvisited = list(vertices.keys())
+        while unvisited:
+            # scan the array to find the unvisited vertex with the smallest distance
+            u = unvisited[0]
+            for vertex in unvisited:
+                if distances[vertex] < distances[u]:
+                    u = vertex
+
+            # everything left is unreachable
+            if distances[u] == float('inf'):
+                break
+            unvisited.remove(u)
+
+            for edge in vertices[u]:
+                v = edge.end
+                
+                weight = edge.weight_no_traffic
+                if traffic:
+                    weight = edge.weight_traffic
+
+                if distances[v] > distances[u] + weight:
+                    distances[v] = distances[u] + weight
+                    predecessors[v] = u
+
+        path = []
+        curr = end_v
+        while curr is not None:
+            path.append(curr)
+            curr = predecessors[curr]
+        path.reverse()
+        
+        return distances, path
     
     def floyd_warshall(self, start_v, end_v, undirected=True, traffic=False):
         graph_matrix = self.get_adjacency_matrix(undirected, traffic)

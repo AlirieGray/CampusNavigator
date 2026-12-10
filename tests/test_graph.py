@@ -4,8 +4,8 @@ from graph import Graph
 
 @pytest.fixture
 def small_dataset_graph():
-    v, traffic_matrix, no_traffic_matrix, vertex_indices = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
-    return Graph(v, traffic_matrix, no_traffic_matrix, vertex_indices)
+    v, traffic_matrix, no_traffic_matrix, vertex_indices, vertex_names = ingest_data('test_data/vertices.csv', 'test_data/edges.csv')
+    return Graph(v, traffic_matrix, no_traffic_matrix, vertex_indices, vertex_names)
 
 def test_data_ingestion(small_dataset_graph):
     assert len(small_dataset_graph.vertices.keys()) == 5

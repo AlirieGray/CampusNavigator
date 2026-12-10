@@ -5,6 +5,7 @@ import pytest
 # Build a fresh graph with definite two-way edges
 def make_graph(n, edges):
     vertices = {str(i): [] for i in range(n)}
+    vertex_names = [str(i) for i in range(n)]
     matrix = [[inf] * n for _ in range(n)]
     for i in range(n):
         matrix[i][i] = 0
@@ -13,7 +14,7 @@ def make_graph(n, edges):
             vertices[str(u)].append(Edge(str(u), str(v), w, w))
             matrix[u][v] = w
     return Graph(vertices, [r[:] for r in matrix], matrix,
-                 {str(i): i for i in range(n)})
+                 {str(i): i for i in range(n)}, vertex_names)
 
 # Enumerate every simple path on a small graph
 def brute_force(g, start, end):

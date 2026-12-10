@@ -94,11 +94,12 @@ class Graph:
                     heapq.heappush(priority_q, (weight, v))
 
         path = []
-        curr = end_v
-        while curr is not None:
-            path.append(curr)
-            curr = predecessors[curr]
-        path.reverse()
+        if distances[end_v] != float('inf'):
+            curr = end_v
+            while curr is not None:
+                path.append(curr)
+                curr = predecessors[curr]
+            path.reverse()
         
         return distances, path
 
@@ -143,11 +144,12 @@ class Graph:
                     predecessors[v] = u
 
         path = []
-        curr = end_v
-        while curr is not None:
-            path.append(curr)
-            curr = predecessors[curr]
-        path.reverse()
+        if distances[end_v] != float('inf'):
+            curr = end_v
+            while curr is not None:
+                path.append(curr)
+                curr = predecessors[curr]
+            path.reverse()
         
         return distances, path
     
@@ -168,16 +170,16 @@ class Graph:
                         graph_matrix[i][j] = graph_matrix[i][k] + graph_matrix[k][j]
                         predecessors[i][j] = predecessors[i][k]
 
-            # walk the path from source vertex to target
-            path = []
-            u = self.vertex_indices[start_v]
-            v = self.vertex_indices[end_v]
+        # walk the path from source vertex to target
+        path = []
+        u = self.vertex_indices[start_v]
+        v = self.vertex_indices[end_v]
 
-            if predecessors[u][v] is not None:
-                path = [self.vertex_names[u]]
-                while u != v:
-                    u = predecessors[u][v]
-                    path.append(self.vertex_names[u])
+        if predecessors[u][v] is not None:
+            path = [self.vertex_names[u]]
+            while u != v:
+                u = predecessors[u][v]
+                path.append(self.vertex_names[u])
                         
         return graph_matrix, path
                 

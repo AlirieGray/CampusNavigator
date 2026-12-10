@@ -8,12 +8,13 @@ class Edge:
         self.weight_traffic = weight_traffic
 
 class Graph:
-    def __init__(self, vertices_dict, adjacency_matrix_traffic, adjacency_matrix_no_traffic, vertex_indices):
+    def __init__(self, vertices_dict, adjacency_matrix_traffic, adjacency_matrix_no_traffic, vertex_indices, vertex_names):
         self.vertices = vertices_dict # dictionary of vertex key to array of outgoing weighted edges
         self.undirected_vertices_dict = self.get_undirected_vertices_dict()
         self.adjacency_matrix_traffic = adjacency_matrix_traffic
         self.adjacency_matrix_no_traffic = adjacency_matrix_no_traffic
         self.vertex_indices = vertex_indices
+        self.vertex_names = vertex_names
         
     # we are assuming that all directed edges A->B have a corresponding edge B->A with the same weight
     def get_undirected_vertices_dict(self):
@@ -173,10 +174,10 @@ class Graph:
             v = self.vertex_indices[end_v]
 
             if predecessors[u][v] is not None:
-                path = [u]
+                path = [self.vertex_names[u]]
                 while u != v:
                     u = predecessors[u][v]
-                    path.append(u)
+                    path.append(self.vertex_names[u])
                         
         return graph_matrix, path
                 

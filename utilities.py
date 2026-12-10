@@ -3,11 +3,13 @@
 def ingest_data(vertices_path, edges_path):
     vertices = {}
     vertices_indices = {}
+    vertex_names = []
 
     f = open(vertices_path, mode="r", encoding="utf-8")
     for i, line in enumerate(f):
         row_data = line.split(',')[0].rstrip('\n')
         vertices[row_data] = []
+        vertex_names.append(row_data)
         vertices_indices[row_data] = i
 
     n = len(vertices.keys())
@@ -35,4 +37,4 @@ def ingest_data(vertices_path, edges_path):
         graph_matrix_traffic[start_vertex_index][end_vertex_index] = e.weight_traffic
         graph_matrix_no_traffic[start_vertex_index][end_vertex_index] = e.weight_no_traffic
 
-    return vertices, graph_matrix_traffic, graph_matrix_no_traffic, vertices_indices
+    return vertices, graph_matrix_traffic, graph_matrix_no_traffic, vertices_indices, vertex_names

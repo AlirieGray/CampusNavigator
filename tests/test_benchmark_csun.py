@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Load the campus dataset and prepare a two-way graph
 def load_graph():
-    v, mt, mn, indices = ingest_data(
+    v, mt, mn, indices, vertex_names = ingest_data(
         ROOT / 'test_data/csun_vertices.csv',
         ROOT / 'test_data/csun_edges_calculated.csv')
     # Reverse edges avoid relying on automatic reversal
@@ -28,7 +28,7 @@ def load_graph():
             i, j = indices[start], indices[e.end]
             mn[j][i] = e.weight_no_traffic
             mt[j][i] = e.weight_traffic
-    return Graph(v, mt, mn, indices)
+    return Graph(v, mt, mn, indices, vertex_names)
 
 # Calculate reference distances using repeated edge relaxation
 def reference(g, start, traffic):

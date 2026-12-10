@@ -68,13 +68,9 @@ plt.figure(figsize = (8, 5))
 plt.bar(algorithms, average_times)
 
 plt.ylabel("Execution time (ms)")
-plt.title("Algorithm Runtime Comparison")
+plt.title("Algorithm Runtime Comparison (Normal Traffic)")
 plt.tight_layout()
 plt.savefig("runtime_comparison.png", dpi=180)
 plt.close()
 
 print("Saved both charts")
-
-
-
-

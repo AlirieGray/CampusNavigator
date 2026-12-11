@@ -56,7 +56,7 @@ def run():
         # Test both normal and crowded traffic conditions
         for traffic in (False, True):
             expected = reference(load_graph(), start, traffic)[end]
-            for name in ('dijkstra', 'floyd_warshall',):
+            for name in ('dijkstra', 'floyd_warshall', 'dijkstra_array'):
                 # Skip algorithms that are not available yet
                 if not hasattr(Graph, name):
                     rows.append([start, end, traffic, name, expected, '', '', 'missing' ])
@@ -101,7 +101,7 @@ def test_campus_benchmark():
     with (ROOT / 'benchmark_results.csv').open() as file:
         results = list(csv.DictReader(file))
 
-    assert len(results) == 16
+    assert len(results) == 24
 
     for row in results:
         assert row['status'] =='pass', row

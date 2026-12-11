@@ -1,3 +1,4 @@
+import argparse
 import csv
 import random
 from pathlib import Path
@@ -26,7 +27,8 @@ def make_graph(n, dense):
             vertices[str(u)].append(Edge(str(u),str(v),w,w))
             matrix[u][v] = w
     return Graph(vertices, [r[:] for r in matrix], matrix,
-                 {str(i):i for i in range(n)}), len(pairs)
+                 {str(i):i for i in range(n)},
+                 [str(i) for i in range(n)]), len(pairs)
 
 # Independent repeated-relaxation reference for all distances
 def reference(g):
@@ -45,10 +47,14 @@ def reference(g):
     return d
 
 # Benchmark only existing team methods. never substitute missing methods
-def run():
+def run(density='all'):
     rows = []
     for n in (10,40,100,250):
         for dense in (False,True):
+            if density == 'sparse' and dense:
+                continue
+            if density == 'dense' and not dense:
+                continue
             g, edges = make_graph(n,dense)
             expected = reference(g)
             for name in ('dijkstra', 'dijkstra_array'):
@@ -76,7 +82,12 @@ def run():
     print('Saved scaling_results.csv')
 
 if __name__ == '__main__':
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--density',
+                        choices=['all', 'sparse', 'dense'],
+                        default='all')
+    args = parser.parse_args()
+    run(args.density)
 
 
 

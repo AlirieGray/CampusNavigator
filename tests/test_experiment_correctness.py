@@ -29,7 +29,7 @@ def brute_force(g, start, end):
         return best
     return visit(start, {start}, 0)
 
-@pytest.mark.parametrize('name', ['dijkstra', 'floyd_warshall'])
+@pytest.mark.parametrize('name', ['dijkstra', 'dijkstra_array', 'floyd_warshall'])
 @pytest.mark.parametrize('start,end,expected', [('0','3',6), ('3','0',6),
                                                ('0','0',0), ('0','4',inf)])
 def test_small_graph(name, start, end, expected):

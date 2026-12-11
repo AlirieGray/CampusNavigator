@@ -1,3 +1,4 @@
+import argparse
 import csv
 from pathlib import Path
 from statistics import median
@@ -47,15 +48,20 @@ def reference(g, start, traffic):
     return distances
 
 # Run the benchmark for selected campus routes
-def run():
+def run(traffic_option='all'):
     routes = [('jacaranda', 'library'),('police_services', 'student_union'),
               ('childrens_center', 'soraya'),('nordhoff', 'student_recreation_center')]
     rows = []
     for start, end in routes:
         # Test both normal and crowded traffic conditions
         for traffic in (False, True):
+            if traffic_option == 'normal' and traffic:
+                continue
+            if traffic_option == 'crowded' and not traffic:
+                continue
+            
             expected = reference(load_graph(), start, traffic)[end]
-            for name in ('dijkstra', 'floyd_warshall', 'bellman_ford', 'dijkstra_array'):
+            for name in ('dijkstra', 'floyd_warshall', 'dijkstra_array'):
                 # Skip algorithms that are not available yet
                 if not hasattr(Graph, name):
                     rows.append([start, end, traffic, name, expected, '', '', 'missing' ])
@@ -95,7 +101,12 @@ def run():
     print('Saved benchmark_results.csv')
 
 if __name__ == '__main__':
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--traffic',
+                        choices =['all', 'normal', 'crowded'],
+                        default='all')
+    args = parser.parse_args()
+    run(args.traffic)
 
                         
 
